@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0f13">
+  <title>Project 04 — Wiguna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .project-placeholder-detail {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--surface), var(--surface-alt));
+      text-align: center;
+    }
+    .project-placeholder-detail strong {
+      display: block;
+      color: var(--accent);
+      font: 600 clamp(4rem, 12vw, 8rem)/1 var(--font-display);
+    }
+    .project-placeholder-detail span {
+      color: var(--text-secondary);
+      font: 12px var(--font-mono);
+      letter-spacing: .16em;
+    }
+  </style>
+</head>
+<body class="project-detail-page">
+  <main class="project-detail">
+    <div class="project-detail__container">
+      <a href="../index.html#projects" class="back-link">← Back to Projects</a>
+      <p class="eyebrow">PROJECT DETAILS</p>
+      <h1 class="project-detail__title">Project 04</h1>
+      <p class="project-detail__subtitle">Replace this sentence with a short subtitle for your fourth project.</p>
+
+      <div class="project-placeholder-detail" role="img" aria-label="Placeholder for project screenshot">
+        <div>
+          <strong>04</strong>
+          <span>ADD YOUR PROJECT SCREENSHOT</span>
+        </div>
+      </div>
+
+      <section class="project-detail__section">
+        <h2>About The Project</h2>
+        <p>Write a description of your project here. Explain what the application does, who it is for, its main features, and the problem it helps solve.</p>
+      </section>
+
+      <section class="project-detail__section">
+        <h2>Technologies Used</h2>
+        <div class="tag-row">
+          <span class="tag tag--mono">Technology 1</span>
+          <span class="tag tag--mono">Technology 2</span>
+        </div>
+      </section>
+
+      <a href="../index.html#projects" class="btn btn--primary">Back to All Projects</a>
+    </div>
+  </main>
+</body>
+</html>

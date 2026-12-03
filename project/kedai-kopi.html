@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0f13">
+  <title>Kedai Kopi Wiguna — Wiguna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="project-detail-page">
+  <main class="project-detail">
+    <div class="project-detail__container">
+      <a href="../index.html#projects" class="back-link">← Back to Projects</a>
+      <p class="eyebrow">PROJECT DETAILS</p>
+      <h1 class="project-detail__title">Kedai Kopi Wiguna</h1>
+      <p class="project-detail__subtitle">A mobile-based point-of-sale application for coffee shop operations.</p>
+      <div class="tag-row project-detail__tags"><span class="tag tag--mono">Flutter</span><span class="tag tag--mono">Dart</span><span class="tag tag--mono">MySQL</span></div>
+
+      <button class="project-detail__image image-preview" type="button"
+              aria-label="Perbesar gambar Kedai Kopi Wiguna">
+        <img src="../images/projects/coffe.png" alt="Kedai Kopi Wiguna application screenshot">
+        <span class="project-detail__zoom">Click image to enlarge</span>
+      </button>
+
+      <section class="project-detail__section">
+        <h2>About The Project</h2>
+        <p>A mobile-based point-of-sale application built using Flutter to assist with transaction processing and product management for coffee shops. It includes product data management, transaction recording, and total payment calculation in a simple, user-friendly interface.</p>
+      </section>
+
+      <section class="project-detail__section">
+        <h2>Technologies Used</h2>
+        <div class="tag-row"><span class="tag tag--mono">Flutter</span><span class="tag tag--mono">Dart</span><span class="tag tag--mono">MySQL</span></div>
+      </section>
+
+      <a href="../index.html#projects" class="btn btn--primary">Back to All Projects</a>
+    </div>
+  </main>
+
+  <div class="image-lightbox" id="imageLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project image preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image">&times;</button>
+    <img src="" alt="Enlarged project screenshot" id="lightboxImage">
+  </div>
+
+  <script>
+    (() => {
+      const lightbox = document.getElementById("imageLightbox");
+      const preview = document.querySelector(".image-preview img");
+      const enlarged = document.getElementById("lightboxImage");
+      const closeButton = document.getElementById("lightboxClose");
+
+      function closeLightbox() {
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      preview.addEventListener("click", () => {
+        enlarged.src = preview.src;
+        enlarged.alt = preview.alt;
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        closeButton.focus();
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && lightbox.classList.contains("active")) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
